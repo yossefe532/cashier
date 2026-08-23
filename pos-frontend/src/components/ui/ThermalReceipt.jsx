@@ -2,7 +2,7 @@ import { logoUrl } from '../../config/app'
 import { formatCurrency } from '../../lib/format'
 import { receiptTypeLabels } from '../../lib/receipt'
 
-export default function ThermalReceipt({ t, locale, receipt, receiptLink, hasPhone, followsUs, onFollowsUsChange, whatsappGroupLink, channelLink, onPrint }) {
+export default function ThermalReceipt({ t, locale, receipt, receiptLink, hasPhone, followsUs, onFollowsUsChange, whatsappGroupLink, channelLink, onPrint, cloudEnabled, onCloudSend, cloudSending, cloudSendError }) {
   const dateLabel = receipt?.date ? new Date(receipt.date).toLocaleString(locale) : '--'
   return (
     <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow">
@@ -120,6 +120,19 @@ export default function ThermalReceipt({ t, locale, receipt, receiptLink, hasPho
             {t('actions.whatsappReceipt')}
             <span className="text-xs">({t('labels.addPhoneFirst')})</span>
           </span>
+        )}
+        {cloudEnabled && hasPhone && onCloudSend && (
+          <button
+            type="button"
+            onClick={() => onCloudSend?.()}
+            disabled={cloudSending}
+            className="flex items-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+          >
+            {cloudSending ? t('actions.whatsappCloudSending') : t('actions.whatsappCloud')}
+          </button>
+        )}
+        {cloudEnabled && cloudSendError && (
+          <span className="text-xs text-red-600">{cloudSendError}</span>
         )}
         {whatsappGroupLink && (
           <a

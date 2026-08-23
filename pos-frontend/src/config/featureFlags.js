@@ -11,3 +11,8 @@ export const isWalletLedgerEnabled =
   typeof import.meta !== 'undefined' &&
   import.meta.env &&
   import.meta.env.VITE_WALLET_LEDGER_ENABLED === 'true'
+
+export const isWhatsappCloudEnabled =
+  typeof import.meta !== 'undefined' &&
+  import.meta.env &&
+  import.meta.env.VITE_WHATSAPP_CLOUD_ENABLED === 'true'

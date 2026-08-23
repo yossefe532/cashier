@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next'
 import * as XLSX from 'xlsx'
 import { validateBookDraft } from './posLogic'
 import { isWalletLedgerEnabled } from './config/app'
+import { isWhatsappCloudEnabled } from './config/featureFlags'
 import { walletMutationOperation } from './modules/wallet/walletSyncPayloads'
 import LoginPage from './LoginPage'
 import { createApiRequest } from './services/apiClient'
@@ -257,6 +258,39 @@ function App() {
   const isRtl = i18n.language === 'ar'
   const locale = isRtl ? 'ar-EG' : 'en-US'
   const apiRequest = useMemo(() => createApiRequest(apiBaseUrl), [])
+
+  const [cloudSending, setCloudSending] = useState(false)
+  const [cloudSendError, setCloudSendError] = useState(null)
+  const sentReceiptIds = useRef({})
+
+  const triggerCloudSend = useCallback(async () => {
+    if (!isWhatsappCloudEnabled) return
+    if (!whatsappPhone || !fullWhatsAppMessage) return
+    const key = receiptPayload?.id
+    if (key && sentReceiptIds.current[key]) return
+    if (key) sentReceiptIds.current[key] = true
+    setCloudSending(true)
+    setCloudSendError(null)
+    try {
+      await apiRequest('/whatsapp/send-receipt', {
+        method: 'POST',
+        body: JSON.stringify({ phone: whatsappPhone, message: fullWhatsAppMessage }),
+      })
+    } catch (err) {
+      if (key) delete sentReceiptIds.current[key]
+      setCloudSendError(err?.message || 'تعذر إرسال الواتساب')
+    } finally {
+      setCloudSending(false)
+    }
+  }, [apiRequest, whatsappPhone, fullWhatsAppMessage, receiptPayload?.id])
+
+  useEffect(() => {
+    if (!isWhatsappCloudEnabled) return
+    if (!whatsappPhone || !fullWhatsAppMessage) return
+    const key = receiptPayload?.id
+    if (!key || sentReceiptIds.current[key]) return
+    void triggerCloudSend()
+  }, [isWhatsappCloudEnabled, whatsappPhone, fullWhatsAppMessage, receiptPayload?.id, triggerCloudSend])
 
   useOfflineSnapshot({
     hydrated: offlineHydrated,
@@ -1450,6 +1484,10 @@ function App() {
               whatsappGroupLink={whatsappGroupLink}
               channelLink={channelLink}
               archiveAndPrintReceipt={archiveAndPrintReceipt}
+              cloudEnabled={isWhatsappCloudEnabled}
+              onCloudSend={triggerCloudSend}
+              cloudSending={cloudSending}
+              cloudSendError={cloudSendError}
             />
           )}
           {activeView === 'books' && (
@@ -1836,6 +1874,10 @@ function App() {
                 whatsappGroupLink={whatsappGroupLink}
                 channelLink={channelLink}
                 onPrint={archiveAndPrintReceipt}
+                cloudEnabled={isWhatsappCloudEnabled}
+                onCloudSend={triggerCloudSend}
+                cloudSending={cloudSending}
+                cloudSendError={cloudSendError}
               />
               <div className="flex justify-end">
                 <button
