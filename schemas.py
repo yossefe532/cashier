@@ -437,3 +437,68 @@ class BookStatsOut(BaseModel):
     book_id: int
     sold_qty: int
     pending_reserved_qty: int
+
+
+class WhatsappTemplateBase(BaseModel):
+    name: str
+    category: str
+    language: str
+    body: str
+    variables: list[str] = []
+    is_active: bool = True
+
+
+class WhatsappTemplateCreate(WhatsappTemplateBase):
+    pass
+
+
+class WhatsappTemplateUpdate(BaseModel):
+    name: Optional[str] = None
+    category: Optional[str] = None
+    language: Optional[str] = None
+    body: Optional[str] = None
+    variables: Optional[list[str]] = None
+    is_active: Optional[bool] = None
+
+
+class WhatsappTemplateOut(WhatsappTemplateBase):
+    id: int
+    created_by: Optional[int]
+    created_at: datetime
+    updated_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
+class WhatsappSessionOut(BaseModel):
+    session_id: str
+    status: str
+    qr_code: Optional[str]
+    last_active_at: Optional[datetime]
+    updated_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
+class WhatsappLogOut(BaseModel):
+    id: int
+    session_id: Optional[str]
+    phone: str
+    recipient_name: Optional[str]
+    template_name: Optional[str]
+    message_text: str
+    status: str
+    error: Optional[str]
+    sent_at: Optional[datetime]
+    created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
+class SendWhatsappReceiptRequest(BaseModel):
+    phone: str
+    message: str
+    template_name: Optional[str] = None
+    variables: Optional[dict[str, str]] = None
+
+
+class WhatsappSessionUpdateRequest(BaseModel):
+    status: str
+    qr_code: Optional[str] = None

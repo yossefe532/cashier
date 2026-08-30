@@ -49,7 +49,7 @@ from app.api.routers.reservations import router as reservations_router
 from app.api.routers.students import router as students_router
 from app.api.routers.transactions import router as transactions_router
 from app.api.routers.wallet import router as wallet_router
-from app.api.routers.notifications import router as notifications_router
+from app.api.routers.whatsapp import router as whatsapp_router
 from app.core.observability import configure_logging, log_event, observe_http_exception
 from app.core.runtime import get_runtime_config, is_testing_env
 from app.core.security import get_security_config
@@ -122,7 +122,7 @@ app.include_router(reports_router)
 app.include_router(transactions_router)
 app.include_router(reservations_router)
 app.include_router(wallet_router)
-app.include_router(notifications_router)
+app.include_router(whatsapp_router)
 
 
 @app.exception_handler(HTTPException)

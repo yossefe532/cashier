@@ -20,6 +20,7 @@ const resources = {
         admin: 'Admin Dashboard',
         accounting: 'Accounting',
         reports: 'Reports',
+        whatsappTemplates: 'WhatsApp Templates',
       },
       actions: {
         addToCart: 'Add to cart',

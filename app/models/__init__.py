@@ -17,5 +17,8 @@ from models import (  # noqa: F401
     TransactionItem,
     User,
     UserRole,
+    WhatsappLog,
+    WhatsappSession,
+    WhatsappTemplate,
 )
 

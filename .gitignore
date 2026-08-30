@@ -17,3 +17,5 @@ pos-frontend/dist/
 pos-frontend/release/
 pos-frontend/server.log
 pos-frontend/vite_log.txt
+
+pos-frontend/coverage/

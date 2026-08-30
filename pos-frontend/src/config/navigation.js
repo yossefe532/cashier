@@ -12,6 +12,7 @@ import {
   ClipboardList,
   ShieldCheck,
   FileSpreadsheet,
+  MessageCircle,
 } from 'lucide-react'
 
 export const navItems = [
@@ -29,4 +30,5 @@ export const navItems = [
   { id: 'admin', icon: ShieldCheck },
   { id: 'accounting', icon: FileSpreadsheet },
   { id: 'reports', icon: BarChart3 },
+  { id: 'whatsappTemplates', icon: MessageCircle },
 ]

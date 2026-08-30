@@ -369,3 +369,44 @@ class RefreshToken(Base):
     user_agent = Column(String, nullable=True)
 
     user = relationship("User", back_populates="refresh_tokens")
+
+
+class WhatsappTemplate(Base):
+    __tablename__ = "whatsapp_templates"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    category = Column(String, nullable=False)
+    language = Column(String, nullable=False)
+    body = Column(Text, nullable=False)
+    variables = Column(Text, nullable=True)
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_by = Column(Integer, nullable=True)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+    updated_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+
+class WhatsappLog(Base):
+    __tablename__ = "whatsapp_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    session_id = Column(String, nullable=True)
+    phone = Column(String, nullable=False)
+    recipient_name = Column(String, nullable=True)
+    template_name = Column(String, nullable=True)
+    variables = Column(Text, nullable=True)
+    message_text = Column(Text, nullable=False)
+    status = Column(String, nullable=False, default="pending")
+    error = Column(Text, nullable=True)
+    sent_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+
+class WhatsappSession(Base):
+    __tablename__ = "whatsapp_sessions"
+
+    session_id = Column(String, primary_key=True)
+    status = Column(String, nullable=False, default="needs_qr")
+    qr_code = Column(Text, nullable=True)
+    last_active_at = Column(DateTime, nullable=True)
+    updated_at = Column(DateTime(), nullable=False, default=datetime.utcnow)

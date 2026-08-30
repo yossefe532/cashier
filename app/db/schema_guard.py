@@ -5,7 +5,7 @@ from sqlalchemy.engine import Engine
 
 from app.core.runtime import current_app_env, is_protected_env
 
-ALEMBIC_HEAD_REVISION = "20260816_0005"
+ALEMBIC_HEAD_REVISION = "20260830_0001"
 
 
 def _as_bool(value: str | None) -> bool:
